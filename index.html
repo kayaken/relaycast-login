@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Relaycast login</title>
+<style>body{font:16px "Segoe UI",system-ui,sans-serif;margin:15vh auto;max-width:28em;padding:0 1em}</style>
+</head>
+<body>
+<p id="m">Returning to Relaycast…</p>
+<script>
+// Passes Facebook's one-time login code to Relaycast on this computer.
+// The target is always 127.0.0.1, so this cannot redirect anywhere else.
+var query = location.search;
+var state = new URLSearchParams(query).get("state") || "";
+var match = /^rc\.(\d{4,5})\.[A-Za-z0-9_-]{20,}$/.exec(state);
+history.replaceState(null, "", location.pathname);   // drop the code from history
+if (match && +match[1] >= 1024 && +match[1] <= 65535) {
+  location.replace("http://127.0.0.1:" + match[1] + "/callback" + query);
+} else {
+  document.getElementById("m").textContent =
+    "Nothing to do here. Start from Connect Facebook in Relaycast.";
+}
+</script>
+</body>
+</html>
